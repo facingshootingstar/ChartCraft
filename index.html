@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChartCraft — Data Visualization Dashboard</title>
+    <meta name="description" content="Interactive data visualization dashboard with bar, line, pie, and doughnut charts built with Chart.js.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="logo">📊 <b>Chart<span class="accent">Craft</span></b></span>
+            <span class="badge">Dashboard</span>
+        </div>
+        <div class="header-right">
+            <select id="dataset-select" class="select" onchange="loadDataset()">
+                <option value="sales">Sales Analytics</option>
+                <option value="users">User Growth</option>
+                <option value="performance">App Performance</option>
+            </select>
+            <button class="btn btn-sm" onclick="randomizeData()">🎲 Randomize</button>
+        </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-row" id="stats-row"></div>
+
+    <!-- Charts Grid -->
+    <main class="charts-grid">
+        <div class="chart-card large">
+            <div class="chart-header"><h3>Revenue Over Time</h3><span class="chart-type">Line</span></div>
+            <canvas id="chart-line"></canvas>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header"><h3>Monthly Breakdown</h3><span class="chart-type">Bar</span></div>
+            <canvas id="chart-bar"></canvas>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header"><h3>Distribution</h3><span class="chart-type">Doughnut</span></div>
+            <canvas id="chart-doughnut"></canvas>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header"><h3>Trend Analysis</h3><span class="chart-type">Area</span></div>
+            <canvas id="chart-area"></canvas>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header"><h3>Comparison</h3><span class="chart-type">Horizontal Bar</span></div>
+            <canvas id="chart-hbar"></canvas>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span>Built with Chart.js • Zero backend • Pure frontend</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
